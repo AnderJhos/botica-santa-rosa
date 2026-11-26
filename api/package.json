@@ -1,0 +1,22 @@
+{
+  "name": "botica-santa-rosa-api",
+  "version": "1.0.0",
+  "description": "API REST de Botica Santa Rosa (catálogo, alertas de inventario, reportes e información técnica de medicamentos).",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.2",
+    "cors": "^2.8.6",
+    "express": "^4.22.3",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0"
+  }
+}
