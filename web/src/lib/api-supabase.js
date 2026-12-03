@@ -125,8 +125,8 @@ export async function marcarToma(_uid, t, fecha, hora) {
 /* ── Autenticación (Supabase Auth) ── */
 const aUsuario = (u) => (u ? { uid: u.id, email: u.email, displayName: u.user_metadata?.nombre || u.user_metadata?.full_name || '' } : null)
 export function onSesion(cb) {
-  let prev
-  const emitir = (u) => { const n = aUsuario(u); if (n?.uid !== prev?.uid) { prev = n; cb(n) } }
+  let prev // undefined = aún no avisamos; así también se avisa cuando NO hay sesión
+  const emitir = (u) => { const n = aUsuario(u); if (prev === undefined || n?.uid !== prev?.uid) { prev = n; cb(n) } }
   sb.auth.getSession().then(({ data }) => emitir(data.session?.user))
   const { data } = sb.auth.onAuthStateChange((_e, s) => setTimeout(() => emitir(s?.user), 0))
   return () => data.subscription.unsubscribe()
@@ -137,7 +137,8 @@ const authErr = (e) => {
   const x = new Error(m)
   x.code = /Invalid login/i.test(m) ? 'auth/invalid-credential' : /already registered/i.test(m) ? 'auth/email-already-in-use'
     : /at least 6/i.test(m) ? 'auth/weak-password' : /invalid.*email|email.*invalid/i.test(m) ? 'auth/invalid-email'
-    : /not confirmed/i.test(m) ? 'auth/no-confirmado' : /rate limit/i.test(m) ? 'auth/too-many-requests' : ''
+    : /not confirmed/i.test(m) ? 'auth/no-confirmado' : /rate limit|security purposes/i.test(m) ? 'auth/too-many-requests'
+    : /different from the old/i.test(m) ? 'auth/misma-clave' : ''
   throw x
 }
 export async function ingresar(email, pass) { const { error } = await sb.auth.signInWithPassword({ email, password: pass }); authErr(error) }
@@ -150,4 +151,9 @@ export async function ingresarGoogle() {
   const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: `${location.origin}/cuenta` } })
   authErr(error)
 }
+export async function recuperarClave(email) {
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: `${location.origin}/nueva-clave` })
+  authErr(error)
+}
+export async function cambiarClave(pass) { const { error } = await sb.auth.updateUser({ password: pass }); authErr(error) }
 export async function salir() { await sb.auth.signOut() }

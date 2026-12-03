@@ -28,6 +28,8 @@ export const marcarToma = llamar('marcarToma')
 export const ingresar = llamar('ingresar')
 export const registrar = llamar('registrar')
 export const ingresarGoogle = llamar('ingresarGoogle')
+export const recuperarClave = llamar('recuperarClave')
+export const cambiarClave = llamar('cambiarClave')
 export const salir = llamar('salir')
 
 export const escucharProductos = escuchar('escucharProductos')
@@ -44,6 +46,7 @@ export function mensajeAuth(e) {
   if (c.includes('invalid-email')) return 'Ese correo no parece válido.'
   if (c.includes('no-confirmado')) return 'Confirma tu correo: te enviamos un enlace al registrarte.'
   if (c.includes('confirmar')) return e.message
+  if (c.includes('misma-clave')) return 'Esa ya es tu contraseña actual. Puedes ingresar con ella.'
   if (c.includes('too-many-requests')) return 'Demasiados intentos. Espera un momento y vuelve a probar.'
   if (c.includes('network')) return 'Sin conexión. Revisa tu internet.'
   return e?.message || 'Algo salió mal. Inténtalo de nuevo.'

@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { Search, ShoppingBag, User, X, LayoutDashboard } from 'lucide-react'
 import { useApp } from '../lib/store'
+import Instalar from './Instalar'
 import { NEGOCIO, estadoHorario } from '../config/negocio'
 
 export function Logo({ size = 30 }) {
@@ -93,6 +94,7 @@ export function Footer() {
             <p><Link to="/catalogo">Catálogo con stock</Link></p>
             <p><Link to="/cuenta/pastillero">Pastillero</Link></p>
             <p><Link to="/admin">Acceso farmacéutico</Link></p>
+            <Instalar className="btn btn-accent btn-sm" />
           </div>
         </div>
         <p className="foot-legal">© {new Date().getFullYear()} {NEGOCIO.nombre} · RUC {NEGOCIO.ruc} · Los medicamentos con receta se dispensan solo presentando la receta original en tienda. No te automediques.</p>

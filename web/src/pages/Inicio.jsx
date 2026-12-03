@@ -7,6 +7,7 @@ import { NEGOCIO } from '../config/negocio'
 import { disponible, stockBajo } from '../lib/reglas'
 import { Pastilla } from '../components/Blister'
 import { EstadoTienda } from '../components/Shell'
+import Instalar from '../components/Instalar'
 import { Celda, FichaProducto } from '../components/Producto'
 
 const EASE = [0.23, 1, 0.32, 1]
@@ -132,6 +133,7 @@ export default function Inicio() {
                 <span key={t}>{i > 0 && ' · '}<Link to={`/catalogo?q=${encodeURIComponent(t)}`}>{t}</Link></span>
               ))}
             </motion.p>
+            <motion.div style={{ marginTop: 16 }} {...linea(0.42)}><Instalar /></motion.div>
           </div>
           <BlisterVivo productos={destacados.length ? destacados : null} onAbrir={setAbierto} />
         </div>

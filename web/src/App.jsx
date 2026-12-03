@@ -8,6 +8,7 @@ import Inicio from './pages/Inicio'
 import Catalogo from './pages/Catalogo'
 import Ingresar from './pages/Ingresar'
 import Cuenta from './pages/Cuenta'
+import NuevaClave from './pages/NuevaClave'
 
 const Admin = lazy(() => import('./pages/Admin'))
 
@@ -36,6 +37,7 @@ export default function App() {
               <Route path="/" element={<Inicio />} />
               <Route path="/catalogo" element={<Catalogo />} />
               <Route path="/ingresar" element={<Ingresar />} />
+              <Route path="/nueva-clave" element={<NuevaClave />} />
               <Route path="/cuenta/*" element={<Cuenta />} />
               <Route path="/admin/*" element={<Admin />} />
               <Route path="*" element={<NoEncontrado />} />

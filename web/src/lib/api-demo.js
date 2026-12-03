@@ -116,7 +116,7 @@ const sesionUser = () => {
 }
 export function onSesion(cb) {
   let prev
-  return suscribir(() => { const u = sesionUser(); if (u?.uid !== prev?.uid) { prev = u; cb(u) } })
+  return suscribir(() => { const u = sesionUser(); if (prev === undefined || u?.uid !== prev?.uid) { prev = u; cb(u) } })
 }
 export async function ingresar(email, pass) {
   await delay(null, 400)
@@ -135,5 +135,10 @@ export async function registrar(nombre, email, pass) {
 }
 export async function ingresarGoogle() {
   const e = new Error('Google estará disponible cuando conectemos Supabase.'); e.code = 'demo/google'; throw e
+}
+export async function recuperarClave() { throw new Error('En modo demo no se envían correos.') }
+export async function cambiarClave(pass) {
+  const c = Object.values(DB.cuentas).find((x) => x.uid === DB.sesion)
+  if (c) { c.pass = pass; guardar() }
 }
 export async function salir() { DB.sesion = null; guardar() }

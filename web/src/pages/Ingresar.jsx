@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { useApp } from '../lib/store'
-import { ingresar, registrar, ingresarGoogle, mensajeAuth, MODO_DEMO } from '../lib/api'
+import { ingresar, registrar, ingresarGoogle, recuperarClave, mensajeAuth, MODO_DEMO } from '../lib/api'
 import { NEGOCIO } from '../config/negocio'
 import { Logo } from '../components/Shell'
 
@@ -31,6 +31,15 @@ export default function Ingresar() {
     try {
       if (modo === 'ingresar') await ingresar(f.email.trim(), f.pass)
       else { await registrar(f.nombre.trim(), f.email.trim(), f.pass); toast('Cuenta creada. ¡Bienvenido!', { tipo: 'ok' }) }
+    } catch (e2) { setErr(mensajeAuth(e2)) } finally { setCargando(false) }
+  }
+  async function olvide() {
+    setErr('')
+    if (!/^\S+@\S+\.\S+$/.test(f.email)) return setErr('Escribe tu correo arriba y vuelve a tocar "¿Olvidaste tu contraseña?".')
+    setCargando(true)
+    try {
+      await recuperarClave(f.email.trim())
+      toast('Si ese correo tiene cuenta, te llegará un enlace para crear otra contraseña. Revisa también spam.', { tipo: 'ok', duracion: 9000 })
     } catch (e2) { setErr(mensajeAuth(e2)) } finally { setCargando(false) }
   }
   async function google() {
@@ -69,6 +78,7 @@ export default function Ingresar() {
               {cargando && <span className="spinner" aria-hidden="true" />}
               {modo === 'ingresar' ? 'Ingresar' : 'Crear cuenta'}
             </button>
+            {modo === 'ingresar' && <button type="button" className="btn btn-quiet btn-sm" onClick={olvide} disabled={cargando}>¿Olvidaste tu contraseña?</button>}
           </form>
           <div className="or"><span>o</span></div>
           <button className="btn btn-ghost btn-lg full" onClick={google}>
